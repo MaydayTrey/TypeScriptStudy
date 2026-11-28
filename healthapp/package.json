@@ -1,0 +1,17 @@
+{
+  "name": "healthapp",
+  "version": "1.0.0",
+  "description": "Just some code for FSO! TypeScript education.",
+  "license": "ISC",
+  "author": "Trey G",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "calculateBmi": "node bmiCalculator.ts"
+  },
+  "dependencies": {
+    "node": "^27.0.0-alpha.0.2.0",
+    "typescript": "^7.0.2"
+  }
+}

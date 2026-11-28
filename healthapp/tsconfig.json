@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "noImplicitAny": true,
+    "noEmit": true
+  }
+}
+
+/*
+noEmit - This specification defines if we want to transpile into JavaScript or not!
+noImplictAny - This requires all variables to have types.
+
+
+
+*/
