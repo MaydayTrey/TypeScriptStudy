@@ -1,15 +1,31 @@
-const calculateBmi = (height: number, weight: number) : string => {
-    const bmi = (weight/height**2) * 10000;
-        if(bmi < 18.5)
-            return 'Underweight range.';
-        if(bmi < 24.9)
-            return 'Normal range';
-        if(bmi < 30)
-            return 'Overweight range';
-        return 'Obese range'
-}
+import parseNumber from './helperFunctions.ts';
 
-console.log(calculateBmi(170, 300))
+const calculateBmi = (height: number, weight: number): string => {
+    const bmi = (weight / height ** 2) * 10000;
+    if (bmi < 18.5)
+        return 'Underweight range.';
+    if (bmi < 24.9)
+        return 'Normal range';
+    if (bmi < 30)
+        return 'Overweight range';
+    return 'Obese range';
+};
+
+try {
+    if (process.argv.length < 4) throw new Error('Not enough arguments');
+    if (process.argv.length > 4) throw new Error('Too many arguments');
+
+    const height = parseNumber(process.argv[2]);
+    const weight = parseNumber(process.argv[3]);
+
+    console.log(calculateBmi(height, weight));
+} catch (error: unknown) {
+    let errorMessage = 'Something bad happened.';
+    if (error instanceof Error) {
+        errorMessage += ' Error: ' + error.message;
+    }
+    console.log(errorMessage);
+}
 /* 
 Formula for BMI:
 

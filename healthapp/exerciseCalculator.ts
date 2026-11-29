@@ -1,3 +1,5 @@
+import parseNumber from "./helperFunctions.ts"
+
 interface exerciseObj {
     periodLength: number,
     trainingDays: number,
@@ -6,34 +8,27 @@ interface exerciseObj {
     ratingDescription: string,
     target: number,
     average: number
-
 }
 
-const calculateExercises = (exerciseArray: number[], exerciseGoal: number): exerciseObj => {
+const calculateExercises = (exerciseGoal: number, exerciseArray: number[]): exerciseObj => {
     const sum = exerciseArray.reduce((acc, val) => acc + val, 0);
-    const average = sum/exerciseArray.length
-    let success = false
-    let rating = 1
-    const trainingDays = exerciseArray.filter(n => n > 0)
-    let ratingDescription = ''
-    if(average >= exerciseGoal){
+    const average = sum / exerciseArray.length;
+    let success = false;
+    let rating = 1;
+    const trainingDays = exerciseArray.filter(n => n > 0);
+    let ratingDescription = 'You did not reach your goal, better luck next time.';
+
+    if (average >= exerciseGoal) {
         success = true;
     }
 
-    if (success){
-        ratingDescription = "You passed your goal!";
-        if (average > (exerciseGoal * 0.7)) {
-            rating = 2;
-            ratingDescription = 'You need to give 30% more to hit your goal!';
-        } 
-        if (average > exerciseGoal){
-            rating = 3;
-            ratingDescription = 'You reached your goal, congratulations!';
-        } 
-    } else {
-        ratingDescription = "You did not reach your goal, better luck next time.";
+    if (success) {
+        rating = 3;
+        ratingDescription = 'You reached your goal, congratulations!';
+    } else if (average > exerciseGoal * 0.7) {
+        rating = 2;
+        ratingDescription = 'Not too bad, but you need a bit more to hit your goal.';
     }
-
 
     return {
         periodLength: exerciseArray.length,
@@ -43,11 +38,21 @@ const calculateExercises = (exerciseArray: number[], exerciseGoal: number): exer
         ratingDescription,
         target: exerciseGoal,
         average
+    };
+};
+
+try {
+    if (process.argv.length < 4) throw new Error('Not enough arguments');
+    const target = parseNumber(process.argv[2]);
+    const dailyHours = process.argv.slice(3).map(parseNumber);
+    console.log(calculateExercises(target, dailyHours));
+} catch (error: unknown) {
+    let errorMessage = 'Something bad happened.';
+    if (error instanceof Error) {
+        errorMessage += ' Error: ' + error.message;
     }
+    console.log(errorMessage);
 }
-
-console.log(calculateExercises([1, 2, 3, 0, 0, 6, 0], 1.3));
-
 /* 
 
 
