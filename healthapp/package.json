@@ -8,7 +8,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "calculateBmi": "node bmiCalculator.ts"
+    "calculateBmi": "node bmiCalculator.ts",
+    "exerciseCalculator": "node exerciseCalculator.ts"
   },
   "dependencies": {
     "node": "^27.0.0-alpha.0.2.0",

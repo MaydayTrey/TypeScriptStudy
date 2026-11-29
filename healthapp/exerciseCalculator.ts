@@ -1,0 +1,124 @@
+interface exerciseObj {
+    periodLength: number,
+    trainingDays: number,
+    success: boolean,
+    rating: number,
+    ratingDescription: string,
+    target: number,
+    average: number
+
+}
+
+const calculateExercises = (exerciseArray: number[], exerciseGoal: number): exerciseObj => {
+    const sum = exerciseArray.reduce((acc, val) => acc + val, 0);
+    const average = sum/exerciseArray.length
+    let success = false
+    let rating = 1
+    const trainingDays = exerciseArray.filter(n => n > 0)
+    let ratingDescription = ''
+    if(average >= exerciseGoal){
+        success = true;
+    }
+
+    if (success){
+        ratingDescription = "You passed your goal!";
+        if (average > (exerciseGoal * 0.7)) {
+            rating = 2;
+            ratingDescription = 'You need to give 30% more to hit your goal!';
+        } 
+        if (average > exerciseGoal){
+            rating = 3;
+            ratingDescription = 'You reached your goal, congratulations!';
+        } 
+    } else {
+        ratingDescription = "You did not reach your goal, better luck next time.";
+    }
+
+
+    return {
+        periodLength: exerciseArray.length,
+        trainingDays: trainingDays.length,
+        success,
+        rating,
+        ratingDescription,
+        target: exerciseGoal,
+        average
+    }
+}
+
+console.log(calculateExercises([1, 2, 3, 0, 0, 6, 0], 1.3));
+
+/* 
+
+
+
+Specification:
+Takes as params an array, then a number as the number of target amount of daily hourse
+Utilizing an interface: 
+{ 
+  periodLength: 7,
+  trainingDays: 5,
+  success: false,
+  rating: 2,
+  ratingDescription: 'not too bad but could be better',
+  target: 2,
+  average: 1.9285714285714286
+}
+
+1) How to specify taking an array
+2) An interface specifying the requirements of the object 
+
+condition ? expressionIfTrue : expressionIfFalse
+
+
+----
+I ran this by AI to see how they would have structured it differently; 
+
+interface ExerciseResult {
+  periodLength: number;
+  trainingDays: number;
+  success: boolean;
+  rating: number;
+  ratingDescription: string;
+  target: number;
+  average: number;
+}
+
+const calculateExercises = (dailyHours: number[], target: number): ExerciseResult => {
+  const periodLength = dailyHours.length;
+  const trainingDays = dailyHours.filter(hours => hours > 0).length;
+  const total = dailyHours.reduce((sum, hours) => sum + hours, 0);
+  const average = total / periodLength;
+  const success = average >= target;
+
+  let rating = 1;
+  let ratingDescription = 'well short of the target, keep at it';
+
+  if (success) {
+    rating = 3;
+    ratingDescription = 'target met, great work';
+  } else if (average >= target * 0.75) {
+    rating = 2;
+    ratingDescription = 'not too bad but could be better';
+  }
+
+  return {
+    periodLength,
+    trainingDays,
+    success,
+    rating,
+    ratingDescription,
+    target,
+    average,
+  };
+};
+
+console.log(calculateExercises([3, 0, 2, 4.5, 0, 3, 1], 2));
+
+1) They don't perform any operations in the return object. 
+2) They don't do a derivative on the trainingDays, they get it once in a variable.
+3) overall, better naming of variables. 
+4) You don't need to conditional checks on the average, just if you hit your goal or not, but I initially had a metric of perecentile based scoring, so that was just a structure choice.
+
+Overall, pretty decent, I like typescript thusfar. 
+*/
