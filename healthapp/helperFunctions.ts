@@ -1,4 +1,4 @@
-export const parseNumber = (value: string): number => {
+export const parseNumber = (value: unknown): number => {
   const parsed = Number(value);
 
   if (isNaN(parsed)) {

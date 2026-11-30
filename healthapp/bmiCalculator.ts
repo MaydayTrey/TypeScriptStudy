@@ -1,6 +1,6 @@
 import parseNumber from './helperFunctions.ts';
 
-const calculateBmi = (height: number, weight: number): string => {
+export const calculateBmi = (height: number, weight: number): string => {
     const bmi = (weight / height ** 2) * 10000;
     if (bmi < 18.5)
         return 'Underweight range.';
@@ -11,20 +11,23 @@ const calculateBmi = (height: number, weight: number): string => {
     return 'Obese range';
 };
 
-try {
-    if (process.argv.length < 4) throw new Error('Not enough arguments');
-    if (process.argv.length > 4) throw new Error('Too many arguments');
 
-    const height = parseNumber(process.argv[2]);
-    const weight = parseNumber(process.argv[3]);
+if (process.argv[1] === import.meta.filename) {
+    try {
+        if (process.argv.length < 4) throw new Error('Not enough arguments');
+        if (process.argv.length > 4) throw new Error('Too many arguments');
 
-    console.log(calculateBmi(height, weight));
-} catch (error: unknown) {
-    let errorMessage = 'Something bad happened.';
-    if (error instanceof Error) {
-        errorMessage += ' Error: ' + error.message;
+        const height = parseNumber(process.argv[2]);
+        const weight = parseNumber(process.argv[3]);
+
+        console.log(calculateBmi(height, weight));
+    } catch (error: unknown) {
+        let errorMessage = 'Something bad happened.';
+        if (error instanceof Error) {
+            errorMessage += ' Error: ' + error.message;
+        }
+        console.log(errorMessage);
     }
-    console.log(errorMessage);
 }
 /* 
 Formula for BMI:
