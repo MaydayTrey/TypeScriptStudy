@@ -41,17 +41,19 @@ export const calculateExercises = (exerciseGoal: number, exerciseArray: number[]
     };
 };
 
-try {
-    if (process.argv.length < 4) throw new Error('Not enough arguments');
-    const target = parseNumber(process.argv[2]);
-    const dailyHours = process.argv.slice(3).map(parseNumber);
-    console.log(calculateExercises(target, dailyHours));
-} catch (error: unknown) {
-    let errorMessage = 'Something bad happened.';
-    if (error instanceof Error) {
-        errorMessage += ' Error: ' + error.message;
+if (process.argv[1] === import.meta.filename) {
+    try {
+        if (process.argv.length < 4) throw new Error('Not enough arguments');
+        const target = parseNumber(process.argv[2]);
+        const dailyHours = process.argv.slice(3).map(parseNumber);
+        console.log(calculateExercises(target, dailyHours));
+    } catch (error: unknown) {
+        let errorMessage = 'Something bad happened.';
+        if (error instanceof Error) {
+            errorMessage += ' Error: ' + error.message;
+        }
+        console.log(errorMessage);
     }
-    console.log(errorMessage);
 }
 /* 
 
