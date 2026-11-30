@@ -8,4 +8,4 @@ export const parseNumber = (value: unknown): number => {
   return parsed;
 };
 
-export default parseNumber
+export default parseNumber;

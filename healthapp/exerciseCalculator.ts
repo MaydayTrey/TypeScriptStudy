@@ -1,4 +1,4 @@
-import parseNumber from "./helperFunctions.ts"
+import parseNumber from "./helperFunctions.ts";
 
 interface exerciseObj {
     periodLength: number,
@@ -10,7 +10,7 @@ interface exerciseObj {
     average: number
 }
 
-const calculateExercises = (exerciseGoal: number, exerciseArray: number[]): exerciseObj => {
+export const calculateExercises = (exerciseGoal: number, exerciseArray: number[]): exerciseObj => {
     const sum = exerciseArray.reduce((acc, val) => acc + val, 0);
     const average = sum / exerciseArray.length;
     let success = false;
