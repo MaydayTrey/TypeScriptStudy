@@ -1,11 +1,9 @@
+import { v1 as uuid } from 'uuid';
 import patients from '../../data/patientsData.ts';
-import type { NonSensitivePatient } from '../types.ts';
-//We will need to do the filtering in the data I suppose to do an Omit 
+import type { NewPatient, NonSensitivePatient, Patient } from '../types.ts';
 
-//This code is genually confusing; is this saying diagnosis is of type Diagnosis, but an array, which is equal to our import? Confusing.
-
-
-
+// The return type says "no ssn". The map is what removes it from the data:
+// each new object is built from only the fields listed here.
 const getNonSensitiveEntries = (): NonSensitivePatient[] => {
   return patients.map(({ id, name, dateOfBirth, gender, occupation }) => 
     ({
@@ -17,7 +15,18 @@ const getNonSensitiveEntries = (): NonSensitivePatient[] => {
   }));
 };
 
-export default {
-    getNonSensitiveEntries
+// Exercise 13: the client sends a patient without an id, the server adds one.
+const addPatient = (entry: NewPatient): Patient => {
+  const newPatient: Patient = {
+    id: uuid(),
+    ...entry
+  };
+
+  patients.push(newPatient);
+  return newPatient;
 };
 
+export default {
+    getNonSensitiveEntries,
+    addPatient
+};
